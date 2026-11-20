@@ -1,0 +1,75 @@
+@font-face {
+  font-family: 'Hahmlet Display';
+  src: url('assets/fonts/Hahmlet-Display-600.woff2?v=19') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Typography only. Preserve the established layout, colors, and components. */
+.product-opening h1,
+html[lang=en] .product-opening h1 {
+  font-size: inherit;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.product-opening h1 .opening-setup {
+  display: block;
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -.045em;
+}
+.product-opening h1 .opening-emphasis {
+  display: block;
+  margin-top: 5px;
+  font-family: 'Hahmlet Display', serif;
+  font-size: clamp(52px, 6vw, 80px);
+  font-weight: 600;
+  font-synthesis: none;
+  letter-spacing: -.055em;
+  line-height: 1.3;
+}
+.product-opening .opening-lead {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+.product-opening .opening-lead br { display: block; }
+.product-opening .opening-listen { font-weight: 700; }
+.learn-intro h2,
+.unified-play .play-heading h2,
+.together-heading h2,
+.sounds-heading h2,
+.details-heading h2,
+.closing h2 {
+  font-family: 'Hahmlet Display', serif;
+  font-weight: 600;
+  font-synthesis: none;
+  letter-spacing: -.045em;
+  line-height: 1.38;
+}
+.plans-copy h2,
+.faq-section h2,
+.usecase-panel h3 { font-weight: 700; }
+.section-index { font-weight: 500; }
+.feature-tabs strong { font-weight: 700; }
+
+@media (max-width: 760px) {
+  .product-opening h1 .opening-setup { font-size: clamp(23px, 5.6vw, 30px); }
+  .product-opening h1 .opening-emphasis {
+    font-size: clamp(30px, 8.3vw, 54px);
+    letter-spacing: -.055em;
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+  .product-opening .opening-lead { font-size: 15px; line-height: 1.85; }
+  .product-opening .opening-lead br { display: block; }
+  .product-opening .opening-listen,
+  .product-opening .opening-draw { font-size: 13px; }
+}
+@media (max-width: 360px) {
+  .product-opening .opening-lead { font-size: 14px; }
+  .product-opening .opening-listen,
+  .product-opening .opening-draw { font-size: 11px; padding-inline: 10px; }
+}

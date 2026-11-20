@@ -6,8 +6,8 @@
   const status=$('#painting-status'),nowLabel=$('#painting-now'),frame=$('#painting-frame'),live=$('#painting-live');
   let mode='live',speed=1,playing=false,completed=false,ready=false,visible=false,progress=0,energy=0,phase=0,last=0,raf=0,lang=api.getState().lang,scene,dancer,puppet,loadPromise,activeId='',sparks=[];
   let targetLift=0,lift=0,targetTravel=0,travel=0,targetLean=0,lean=0,gesturing=false;
-  const colors={gayageum:'#a66b4d',haegeum:'#6d7d9d',daegeum:'#588473',janggu:'#444039'};
-  const names={gayageum:['가야금','Gayageum'],haegeum:['해금','Haegeum'],daegeum:['대금','Daegeum'],janggu:['장구','Janggu']};
+  const colors={danso:'#657d89',gayageum:'#a66b4d',haegeum:'#6d7d9d',daegeum:'#588473',janggu:'#444039'};
+  const names={danso:['단소','Danso'],gayageum:['가야금','Gayageum'],haegeum:['해금','Haegeum'],daegeum:['대금','Daegeum'],janggu:['장구','Janggu']};
   const tr=(ko,en)=>lang==='ko'?ko:en;
   const say=text=>{if(status&&status.textContent!==text)status.textContent=text};
   function copy(){

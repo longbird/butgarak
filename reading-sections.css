@@ -1,0 +1,56 @@
+/* Separate product functions, plans, and answers into readable sections. */
+.details-section { padding-top: 88px; padding-bottom: 88px; }
+.details-heading .section-index { display: block; }
+.details-heading h2 { margin-top: 18px; }
+.feature-story { margin-top: 38px; align-items: start; }
+.feature-tabs { border-bottom: 0; }
+.feature-tabs > button {
+  opacity: 1;
+  padding: 26px 22px;
+  border-top: 1px solid #d9dce0;
+  border-left: 3px solid transparent;
+}
+.feature-tabs > button:last-child { border-bottom: 1px solid #d9dce0; }
+.feature-tabs > button[aria-selected=true] {
+  background: #f5f6f7;
+  border-left-color: #bd3423;
+}
+.feature-tabs > button > span { font-size: 12px; color: #68716b; }
+.feature-tabs strong { display: block; font-size: 22px; line-height: 1.45; color: #202722; }
+.feature-tabs p { margin-top: 10px; font-size: 16px; line-height: 1.8; color: #56605a; }
+
+.plans-band { background: #f1f3f5; border-top: 1px solid #e3e6e8; border-bottom: 1px solid #e3e6e8; }
+.plans-band .plans-section { border: 0; padding-top: 72px; padding-bottom: 72px; }
+.plans-copy h2 { line-height: 1.4; }
+.plan-paragraphs { display: grid; gap: 26px; margin-top: 32px; }
+.plan-paragraph h3 { margin: 0; font-size: 16px; line-height: 1.5; font-weight: 700; }
+.plan-paragraph p { margin: 8px 0 0; font-size: 16px; line-height: 1.85; }
+.plans-band .plan-table { margin-top: 10px; }
+.plans-band .plan-table .plan-table-head { padding-top: 0; border-bottom: 2px solid #525b55; }
+.plans-band .plan-table > div { border-bottom-color: #cdd2d6; }
+.plans-band .plan-table > div > span { color: #555f58; }
+
+.faq-section { border: 0; padding-top: 88px; padding-bottom: 88px; }
+.faq-section h2 { font-size: 30px; font-weight: 700; line-height: 1.4; }
+.faq-list details { padding: 22px 0; }
+.faq-list summary { font-weight: 500; }
+.faq-answer { margin-top: 18px; }
+.faq-list .faq-answer p { margin: 0; line-height: 1.85; }
+.faq-list .faq-answer p + p { margin-top: 14px; }
+
+@media (max-width: 760px) {
+  .details-section { padding-top: 52px; padding-bottom: 52px; }
+  .feature-story { margin-top: 26px; gap: 32px; }
+  .feature-tabs > button { padding: 22px 14px; gap: 14px; }
+  .feature-tabs strong { font-size: 20px; }
+  .feature-tabs p { font-size: 14px; margin-top: 9px; }
+  .feature-tabs > button > span { font-size: 11px; }
+  .plans-band .plans-section { padding-top: 48px; padding-bottom: 48px; gap: 34px; }
+  .plan-paragraphs { margin-top: 26px; gap: 22px; }
+  .plan-paragraph h3 { font-size: 15px; }
+  .plan-paragraph p { margin-top: 7px; font-size: 15px; }
+  .plans-band .plan-table { margin-top: 0; }
+  .faq-section { padding-top: 50px; padding-bottom: 52px; gap: 26px; }
+  .faq-section h2 { font-size: 27px; }
+  .faq-list details { padding: 20px 0; }
+}

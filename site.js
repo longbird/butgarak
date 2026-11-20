@@ -8,7 +8,7 @@ Object.assign(EN,{"shareTitle":"I drew this.<br><em>Sound and all.</em>","shareB
 Object.assign(EN,{"playTitle":"Now it’s your turn.","soundsTitle":"Same line. A different instrument.","shareTitle":"I drew this. Sound and all.","detailsTitle":"Made something you want to hear again?","planTitle":"Four instruments to start. More to explore with Pro."});
 Object.assign(EN,{shareBody:'Add your music to a video and share it.'});
 Object.assign(EN,{navGet:'Download the app <span>↗</span>',closeBody:'Start free with gayageum, haegeum, daegeum and janggu.'});
-Object.assign(EN,{storePending:'Preparing for release on iOS and Android'});
+
 Object.assign(EN,{actualZoom:'Tap to enlarge ↗',credit:'Instrument recordings: National Gugak Center, Digital Gugak Instrument Sounds · KOGL Type 1.'});
 Object.assign(EN, {
   navSounds:'Guess the sound', navShare:'Bring a painting to life',
@@ -29,30 +29,31 @@ Object.assign(EN,{navShare:'Music for everyone',sectionPlay:'Play with sound',pl
 Object.assign(EN,{sectionPlay:'A sound playground, only on this website',playBody:'In Butgarak, drawing makes Korean music.<br>On this page, we’ve added a dancer to your tune.',stageLabel:'A stage made for this website',paintingNote:'The dancing scholar is a website-only creation, not an app feature. The app plays your drawings and can save their performance screen as a video.'});
 Object.assign(EN,{playTitle:'Your tune. His dance.',playBody:'In Butgarak, drawing makes Korean music.<br> Here, we’ve added a dancer to your tune.',stageLabel:'An imagined scene · web experience'});
 Object.assign(EN,{devicesNote:'On your phone. On your tablet.'});
+Object.assign(EN,window.BUTGARAK_COPY||{});
 const KO={}; $$('[data-i18n]').forEach(e=>KO[e.dataset.i18n]=e.innerHTML);
-let lang; try{lang=localStorage.getItem('butgarak-landing-lang')}catch{}
-if(!['ko','en'].includes(lang))lang=navigator.language.toLowerCase().startsWith('ko')?'ko':'en';
+// Korean is the default on every visit. English is an explicit, in-page choice.
+let lang='ko';
 let active='gayageum',family='all',context,buffers=new Map(),loading=new Map(),voices=new Set(),session=0,owner='',toastTimer;
 let paths=[],drawing=null,playback=null,raf=0,scheduler=0,completed=false,hits=[],lastAudition=0;
 const emit=(name,detail)=>window.dispatchEvent(new CustomEvent('butgarak:'+name,{detail}));
 const tr=(ko,en)=>lang==='ko'?ko:en;
 const label=id=>INST.find(i=>i[0]===id)?.[lang==='ko'?1:2]||id;
-const colors={gayageum:'#9e6653',haegeum:'#687b97',daegeum:'#5a8077',janggu:'#383f42'};
+const colors={danso:'#657d89',gayageum:'#9e6653',haegeum:'#687b97',daegeum:'#5a8077',janggu:'#383f42'};
 const canvas=$('#draw-canvas'),g=canvas.getContext('2d'); let W=1,H=1;
 const film=$('#brand-film');
 function toast(ko,en){clearTimeout(toastTimer);$('#audio-toast').textContent=tr(ko,en);$('#audio-toast').hidden=false;toastTimer=setTimeout(()=>$('#audio-toast').hidden=true,3000)}
-const instrumentFacts={gayageum:['가야금 · 뜯는 소리','손가락으로 줄을 뜯는 악기예요. 여기서는 선을 그어 연주해보세요.','Gayageum · plucked strings','Usually played by plucking the strings. Here, try drawing a line.'],haegeum:['해금 · 켜는 소리','두 줄 사이로 활을 켜서 소리를 내요. 선을 길게 이어 그려볼까요?','Haegeum · bowed strings','A bow moves between two strings. Try drawing a long line.'],daegeum:['대금 · 부는 소리','대나무 관에 숨을 불어 넣어 연주해요. 선을 높였다 낮췄다 해보세요.','Daegeum · bamboo flute','Played by blowing across a bamboo flute. Try a line that rises and falls.'],janggu:['장구 · 두드리는 소리','양쪽 가죽을 두드려 장단을 만들어요. 톡톡, 점을 찍어 연주해보세요.','Janggu · drum beats','Two drumheads make the rhythm. Try tapping dots on the canvas.']};
+const instrumentFacts={danso:['단소 · 부는 소리','대나무 관에 숨을 불어 소리를 내요. 아리랑을 배운 단소로 새 가락도 그려보세요.','Danso · bamboo flute','Blow across the mouthpiece to make a sound. Try a new tune with the flute from your lesson.'],gayageum:['가야금 · 뜯는 소리','손가락으로 줄을 뜯는 악기예요. 여기서는 선을 그어 연주해보세요.','Gayageum · plucked strings','Usually played by plucking the strings. Here, try drawing a line.'],haegeum:['해금 · 켜는 소리','두 줄 사이로 활을 켜서 소리를 내요. 선을 길게 이어 그려볼까요?','Haegeum · bowed strings','A bow moves between two strings. Try drawing a long line.'],daegeum:['대금 · 부는 소리','대나무 관에 숨을 불어 넣어 연주해요. 선을 높였다 낮췄다 해보세요.','Daegeum · bamboo flute','Played by blowing across a bamboo flute. Try a line that rises and falls.'],janggu:['장구 · 두드리는 소리','양쪽 가죽을 두드려 장단을 만들어요. 톡톡, 점을 찍어 연주해보세요.','Janggu · drum beats','Two drumheads make the rhythm. Try tapping dots on the canvas.']};
 function explainInstrument(){const f=instrumentFacts[active],offset=lang==='ko'?0:2;$('#learning-instrument-name').textContent=f[offset];$('#learning-instrument-fact').textContent=f[offset+1]}
 function instruments(){
-  $('#demo-instruments').innerHTML=INST.slice(0,4).map(t=>`<button data-demo-inst="${t[0]}" aria-pressed="${active===t[0]}"><img src="assets/icons/${t[0]}.svg" alt=""><span>${label(t[0])}</span></button>`).join('');
+  $('#demo-instruments').innerHTML=['gayageum','haegeum','daegeum','danso','janggu'].map(id=>INST.find(i=>i[0]===id)).map(t=>`<button data-demo-inst="${t[0]}" aria-pressed="${active===t[0]}"><img src="assets/icons/${t[0]}.svg" alt=""><span>${label(t[0])}</span></button>`).join('');
   $('#instrument-deck').innerHTML=INST.filter(t=>family==='all'||t[3]===family).map(t=>`<button class="instrument-tile" data-sound="${t[0]}" aria-label="${label(t[0])} ${tr('소리 듣기','preview')}"><span class="tile-num">${String(INST.indexOf(t)+1).padStart(2,'0')}</span><img src="assets/icons/${t[0]}.svg" alt="" loading="lazy"><strong>${label(t[0])}</strong><span class="tile-wave" aria-hidden="true">〰</span></button>`).join('');
 }
 function translate(){
   document.documentElement.lang=lang; $$('[data-i18n]').forEach(e=>e.innerHTML=(lang==='ko'?KO:EN)[e.dataset.i18n]||KO[e.dataset.i18n]);
   $('#language').innerHTML=tr('EN <span>↗</span>','한국어 <span>↗</span>');$('#language').setAttribute('aria-label',tr('Switch to English','한국어로 전환'));
-  document.title=tr('붓가락 — 내 그림은 어떤 소리가 날까?','Butgarak — What does your doodle sound like?');
+  document.title=tr('붓가락 — 아리랑 한 소절, 내 손으로','Butgarak — Your first Arirang');
   instruments(); $$('[data-hero-inst]').forEach(b=>{b.querySelector('span').textContent=label(b.dataset.heroInst);b.setAttribute('aria-label',label(b.dataset.heroInst)+' '+tr('소리 듣기','preview'))});
-  updateExperience(); explainInstrument(); updateFilmButtons(); try{localStorage.setItem('butgarak-landing-lang',lang)}catch{}
+  updateExperience(); explainInstrument(); updateFilmButtons();
   emit('language',{lang});
 }
 $('#language').addEventListener('click',()=>{lang=lang==='ko'?'en':'ko';translate()});
@@ -96,7 +97,7 @@ async function audition(id,el,options={}){
   el?.classList.add('playing');const length=sound(id,1,2.3,.55);setTimeout(()=>el?.classList.remove('playing'),length*1000);return length;
 }
 async function preview(id,el){try{return await audition(id,el,{source:'preview'})}catch{toast('소리를 불러오지 못했어요. 한 번 더 눌러주세요.','Couldn’t load the sound. Please try again.');return 0}}
-function choose(id){if(!INST.slice(0,4).some(i=>i[0]===id))return;active=id;instruments();explainInstrument();updateExperience();emit('instrument',{id})}
+function choose(id){if(!['gayageum','haegeum','daegeum','danso','janggu'].map(id=>INST.find(i=>i[0]===id)).some(i=>i[0]===id))return;active=id;instruments();explainInstrument();updateExperience();emit('instrument',{id})}
 $$('[data-hero-inst]').forEach(b=>b.addEventListener('click',async()=>{const id=b.dataset.heroInst;$('#sample-status').textContent=label(id)+tr(' 소리 듣는 중',' playing');await preview(id,b);setTimeout(()=>$('#sample-status').textContent='',2600)}));
 $('#instrument-deck').addEventListener('click',e=>{const b=e.target.closest('[data-sound]');if(b)preview(b.dataset.sound,b)});
 $$('[data-family]').forEach(b=>b.addEventListener('click',()=>{family=b.dataset.family;$$('[data-family]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));instruments()}));
@@ -181,6 +182,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.06});$$('.reveal').forEach(e=>observer.observe(e));
 let scrollBusy=false;addEventListener('scroll',()=>{if(scrollBusy)return;scrollBusy=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;$('.scroll-progress').style.width=(max>0?scrollY/max*100:0)+'%';scrollBusy=false})},{passive:true});
 canvas.tabIndex=0;
-window.butgarakLanding={audition,stop,choose,playDrawing,drawStart,drawMove,drawEnd,clear:()=>$('#clear-drawing').click(),getPaths:()=>paths.map(p=>({id:p.id,points:p.points.map(n=>({...n}))})),getState:()=>({lang,active,family,paths:paths.length,replay:!!playback,owner,voices:voices.size,buffers:buffers.size}),getPlayback:()=>playback?{source:playback.source,progress:Math.max(0,(context.currentTime-playback.start)/playback.duration),duration:playback.duration}:null};
+window.butgarakLanding={claim,audition,stop,choose,playDrawing,drawStart,drawMove,drawEnd,clear:()=>$('#clear-drawing').click(),getPaths:()=>paths.map(p=>({id:p.id,points:p.points.map(n=>({...n}))})),getState:()=>({lang,active,family,paths:paths.length,replay:!!playback,owner,voices:voices.size,buffers:buffers.size}),getPlayback:()=>playback?{source:playback.source,progress:Math.max(0,(context.currentTime-playback.start)/playback.duration),duration:playback.duration}:null};
 translate();resize();
 })();
