@@ -1,0 +1,32 @@
+/* Language switcher (index.html · en.html · ja.html) and per-language typography. */
+.lang-switch{display:flex;align-items:center;gap:2px;font-size:12px;line-height:1.2}
+.lang-switch a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:#7a7a7a;white-space:nowrap;transition:color .2s}
+.lang-switch a:hover{color:var(--ink)}
+.lang-switch a[aria-current=page]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.lang-switch a:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,Meiryo,"Noto Sans JP",sans-serif}
+@media(max-width:1100px){
+ .header-actions{gap:12px}
+ .lang-switch a{padding:0 6px}
+}
+@media(max-width:760px){
+ .header-actions{gap:8px}
+ .lang-switch{font-size:11px;gap:0}
+}
+/* Phones: list only the other two languages so the header keeps one tidy row. */
+@media(max-width:480px){
+ .lang-switch a[aria-current=page]{display:none}
+}
+@media(max-width:360px){
+ .header-actions{gap:4px}
+ .lang-switch{font-size:10px}
+ .lang-switch a{padding:0 4px}
+}
+@media(max-width:340px){html:lang(ja) .small-cta span{display:none}}
+
+/* Japanese: the site fonts (Spoqa Han Sans Neo, Hahmlet) have no kana, so use system Japanese faces.
+   Korean-style keep-all would stop Japanese lines from wrapping at all, so body text breaks normally
+   (with strict kinsoku); headings keep phrases together and break only at <wbr> or between spans. */
+html:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,Meiryo,"Noto Sans JP",sans-serif;word-break:normal;line-break:strict}
+html:lang(ja) :is(p,li,summary,small,span,a,button,strong,b,div){word-break:normal}
+html:lang(ja) :is(h1,h2,h3),html:lang(ja) :is(h1,h2,h3) span{word-break:keep-all;overflow-wrap:break-word;line-break:strict;letter-spacing:-.01em!important}
+html:lang(ja) :is(.learn-intro h2,.unified-play .play-heading h2,.together-heading h2,.sounds-heading h2,.details-heading h2,.closing h2,.product-opening h1 .opening-emphasis){font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif}

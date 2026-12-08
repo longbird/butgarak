@@ -7,16 +7,16 @@
   let mode='live',speed=1,playing=false,completed=false,ready=false,visible=false,progress=0,energy=0,phase=0,last=0,raf=0,lang=api.getState().lang,scene,dancer,puppet,loadPromise,activeId='',sparks=[];
   let targetLift=0,lift=0,targetTravel=0,travel=0,targetLean=0,lean=0,gesturing=false;
   const colors={danso:'#657d89',gayageum:'#a66b4d',haegeum:'#6d7d9d',daegeum:'#588473',janggu:'#444039'};
-  const names={danso:['단소','Danso'],gayageum:['가야금','Gayageum'],haegeum:['해금','Haegeum'],daegeum:['대금','Daegeum'],janggu:['장구','Janggu']};
-  const tr=(ko,en)=>lang==='ko'?ko:en;
+  const names={danso:['단소','Danso','タンソ'],gayageum:['가야금','Gayageum','カヤグム'],haegeum:['해금','Haegeum','ヘグム'],daegeum:['대금','Daegeum','テグム'],janggu:['장구','Janggu','チャング']};
+  const tr=(ko,en,ja)=>lang==='ko'?ko:lang==='ja'&&ja!==undefined?ja:en;
   const say=text=>{if(status&&status.textContent!==text)status.textContent=text};
   function copy(){
     const id=activeId||api.getState().active;
-    if(nowLabel){const name=names[id]?.[lang==='ko'?0:1]||id;if(nowLabel.textContent!==name)nowLabel.textContent=name;nowLabel.style.color=colors[id]||''}
-    if(playing)say(tr('내 가락에 맞춰 움직이는 중','Moving to your tune'));
-    else if(gesturing)say(tr('손끝을 따라 움직여요.','Following your fingertips.'));
-    else if(completed)say(tr('내가 만든 한바탕. 한 번 더 들어볼까요?','That was your tune. Play it again?'));
-    else say(api.getState().paths>0?tr('그린 선을 다시 들으면 선비도 함께 움직여요.','Play your lines back and he’ll move along.'):tr('선을 그리면 소리와 함께 움직여요.','Draw a line. He’ll move with the sound.'));
+    if(nowLabel){const name=names[id]?.[{ko:0,en:1,ja:2}[lang]??1]||id;if(nowLabel.textContent!==name)nowLabel.textContent=name;nowLabel.style.color=colors[id]||''}
+    if(playing)say(tr('내 가락에 맞춰 움직이는 중','Moving to your tune','あなたの旋律に合わせて踊っています'));
+    else if(gesturing)say(tr('손끝을 따라 움직여요.','Following your fingertips.','指先を追いかけて動きます。'));
+    else if(completed)say(tr('내가 만든 한바탕. 한 번 더 들어볼까요?','That was your tune. Play it again?','あなたが作った一曲です。もう一度聴いてみますか？'));
+    else say(api.getState().paths>0?tr('그린 선을 다시 들으면 선비도 함께 움직여요.','Play your lines back and he’ll move along.','描いた線をもう一度聴くと、ソンビも一緒に動きます。'):tr('선을 그리면 소리와 함께 움직여요.','Draw a line. He’ll move with the sound.','線を描くと、音に合わせて動きます。'));
   }
   function texture(image){
     const c=document.createElement('canvas');c.width=600;c.height=660;
@@ -49,7 +49,7 @@
     loadPromise=(async()=>{[scene,dancer]=await Promise.all([getImage('assets/illustrated-room.png'),getImage(window.butgarakLocalMedia?.dancer||'assets/painting-dancer.png')]);
       try{puppet=texture(dancer)}catch{puppet=null}
       ready=true;$('#painting-poster').hidden=true;canvas.hidden=false;resize();copy();
-    })().catch(()=>{loadPromise=null;say(tr('그림을 불러오지 못했어요. 페이지를 새로고침해 주세요.','Couldn’t load the painting. Please refresh the page.'));throw Error('painting load')});
+    })().catch(()=>{loadPromise=null;say(tr('그림을 불러오지 못했어요. 페이지를 새로고침해 주세요.','Couldn’t load the painting. Please refresh the page.','絵を読み込めませんでした。ページを再読み込みしてください。'));throw Error('painting load')});
     return loadPromise;
   }
   function render(){

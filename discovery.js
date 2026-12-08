@@ -3,16 +3,19 @@
   const root=document.querySelector('#discover');if(!root)return;
   const $=selector=>root.querySelector(selector),$$=selector=>[...root.querySelectorAll(selector)];
   const instruments=[
-    {id:'gayageum',ko:'가야금',en:'Gayageum',koNote:'줄을 뜯을 때 또르르 울리는 소리. 가야금이에요.',enNote:'Pluck the strings and listen to them ring. That’s a gayageum.'},
-    {id:'haegeum',ko:'해금',en:'Haegeum',koNote:'두 줄 사이로 활을 켜서 소리를 내는 해금이에요.',enNote:'A bow moves between two strings to make this sound. Meet the haegeum.'},
-    {id:'daegeum',ko:'대금',en:'Daegeum',koNote:'대나무 관에 숨을 불어 넣어 연주하는 대금이에요.',enNote:'Breath through a bamboo flute. You’re hearing the daegeum.'},
-    {id:'janggu',ko:'장구',en:'Janggu',koNote:'양쪽 가죽을 두드리며 장단을 만드는 장구예요.',enNote:'Two drumheads, struck to make a rhythm. That’s the janggu.'}
+    {id:'gayageum',ko:'가야금',en:'Gayageum',ja:'カヤグム',koNote:'줄을 뜯을 때 또르르 울리는 소리. 가야금이에요.',enNote:'Pluck the strings and listen to them ring. That’s a gayageum.',jaNote:'弦をはじくと、ころころと響く音。カヤグムです。'},
+    {id:'haegeum',ko:'해금',en:'Haegeum',ja:'ヘグム',koNote:'두 줄 사이로 활을 켜서 소리를 내는 해금이에요.',enNote:'A bow moves between two strings to make this sound. Meet the haegeum.',jaNote:'2本の弦のあいだで弓を擦って音を出す、ヘグムです。'},
+    {id:'daegeum',ko:'대금',en:'Daegeum',ja:'テグム',koNote:'대나무 관에 숨을 불어 넣어 연주하는 대금이에요.',enNote:'Breath through a bamboo flute. You’re hearing the daegeum.',jaNote:'竹の管に息を吹き込んで演奏する、テグムです。'},
+    {id:'janggu',ko:'장구',en:'Janggu',ja:'チャング',koNote:'양쪽 가죽을 두드리며 장단을 만드는 장구예요.',enNote:'Two drumheads, struck to make a rhythm. That’s the janggu.',jaNote:'両側の革を打ってリズムを刻む、チャングです。'}
   ];
   const copy={
-    ko:{eyebrow:'소리부터 골라볼까요',title1:'내가 좋아할 국악은',title2:'어떤 소리일까?',intro:'늘 듣던 음악과는 조금 다른 소리.<br>하나씩 들어보고, 마음에 드는 악기로 그려보세요.',detailEyebrow:'마음이 가는 소리를 찾아서',initialTitle:'어느 쪽이 끌리나요?',initialBody:'세 소리 중 하나를 눌러보세요.<br>듣고 나면 악기 이름이 나타나요.',draw:'이 악기로 그려보기 ↗',hint:'이름보다, 소리를 먼저.',next:'다른 소리 듣기 ↻',purpose:'<strong>낯설었던 국악이 좋아하는 음악이 될 수 있도록.</strong> 아이들이 집과 학교에서 국악을 쉽게 만나고, 소리로 놀며 친해지길 바라는 마음으로 만들었어요.',listen:'들어보기',again:'다시 듣기',stop:'소리 멈추기',loading:'소리 준비 중',errorTitle:'소리를 불러오지 못했어요.',errorBody:'듣고 싶은 소리를 다시 눌러주세요.',optionGroup:'세 가지 소리 들어보기',first:'첫 번째 소리',second:'두 번째 소리',third:'세 번째 소리',mystery:'어떤 소리일까'},
-    en:{eyebrow:'Find a sound you like',title1:'What kind of Korean music',title2:'will catch your ear?',intro:'A little different from your usual playlist.<br>Listen around, then draw with the sound you like.',detailEyebrow:'Follow your ears',initialTitle:'Which sound draws you in?',initialBody:'Tap one of these three sounds.<br>The instrument will reveal itself when you listen.',draw:'Draw with this instrument ↗',hint:'The sound comes before the name.',next:'More sounds ↻',purpose:'<strong>So unfamiliar sounds can become music you love.</strong> We made Butgarak to help children at home and school get to know Korean music through sound and play.',listen:'Listen',again:'Listen again',stop:'Stop sound',loading:'Loading sound',errorTitle:'The sound didn’t load.',errorBody:'Tap the sound you want to try again.',optionGroup:'Explore three sounds',first:'First sound',second:'Second sound',third:'Third sound',mystery:'A sound to discover'}
+    // [data-discovery-copy] headings are static in each page's markup (en/ja pages: tools/site_i18n/*.json).
+    ko:{initialTitle:'어느 쪽이 끌리나요?',initialBody:'세 소리 중 하나를 눌러보세요.<br>듣고 나면 악기 이름이 나타나요.',listen:'들어보기',again:'다시 듣기',stop:'소리 멈추기',loading:'소리 준비 중',errorTitle:'소리를 불러오지 못했어요.',errorBody:'듣고 싶은 소리를 다시 눌러주세요.',optionGroup:'세 가지 소리 들어보기',first:'첫 번째 소리',second:'두 번째 소리',third:'세 번째 소리',mystery:'어떤 소리일까'},
+    en:{initialTitle:'Which sound draws you in?',initialBody:'Tap one of these three sounds.<br>The instrument will reveal itself when you listen.',listen:'Listen',again:'Listen again',stop:'Stop sound',loading:'Loading sound',errorTitle:'The sound didn’t load.',errorBody:'Tap the sound you want to try again.',optionGroup:'Explore three sounds',first:'First sound',second:'Second sound',third:'Third sound',mystery:'A sound to discover'},
+    ja:{initialTitle:'どの音にひかれますか？',initialBody:'3つの音のどれかを押してみてください。<br>聴くと楽器の名前があらわれます。',listen:'聴いてみる',again:'もう一度聴く',stop:'音を止める',loading:'音を準備中',errorTitle:'音を読み込めませんでした。',errorBody:'聴きたい音をもう一度押してください。',optionGroup:'3つの音を聴いてみる',first:'1つ目の音',second:'2つ目の音',third:'3つ目の音',mystery:'どんな音かな'}
   };
-  let lang=document.documentElement.lang==='ko'?'ko':'en',round=0,selected=null,playingId=null,pendingId=null,ownsAudio=false,internalAudio=false,request=0,timer,error=false;
+  const LANGS=['ko','en','ja'];
+  let lang=LANGS.includes(document.documentElement.lang)?document.documentElement.lang:'ko',round=0,selected=null,playingId=null,pendingId=null,ownsAudio=false,internalAudio=false,request=0,timer,error=false;
   const revealed=new Set(),visited=new Set();
   let options=instruments.slice(0,3);
   const t=key=>copy[lang][key],api=()=>window.butgarakLanding;
@@ -38,7 +41,6 @@
     if(focused)$(`[data-discovery-sound="${focused}"]`)?.focus({preventScroll:true});
   }
   function render(){
-    $$('[data-discovery-copy]').forEach(el=>el.innerHTML=t(el.dataset.discoveryCopy));
     renderOptions();response();
   }
   async function listen(id){
@@ -67,7 +69,7 @@
     render();$('[data-discovery-sound]').focus({preventScroll:true});
   });
   $('#discovery-draw').addEventListener('click',event=>{if(!selected){event.preventDefault();return;}stop();api()?.choose(selected);});
-  window.addEventListener('butgarak:language',event=>{lang=event.detail?.lang==='ko'?'ko':'en';render();});
+  window.addEventListener('butgarak:language',event=>{if(LANGS.includes(event.detail?.lang))lang=event.detail.lang;render();});
   window.addEventListener('butgarak:audio',event=>{
     if(internalAudio||event.detail?.source==='discovery')return;
     if(playingId||pendingId){invalidate();renderOptions();}
