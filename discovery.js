@@ -4,7 +4,7 @@
   const $=selector=>root.querySelector(selector),$$=selector=>[...root.querySelectorAll(selector)];
   const instruments=[
     {id:'gayageum',ko:'가야금',en:'Gayageum',ja:'カヤグム',koNote:'줄을 뜯을 때 또르르 울리는 소리. 가야금이에요.',enNote:'Pluck the strings and listen to them ring. That’s a gayageum.',jaNote:'弦をはじくと、ころころと響く音。カヤグムです。'},
-    {id:'haegeum',ko:'해금',en:'Haegeum',ja:'ヘグム',koNote:'두 줄 사이로 활을 켜서 소리를 내는 해금이에요.',enNote:'A bow moves between two strings to make this sound. Meet the haegeum.',jaNote:'2本の弦のあいだで弓を擦って音を出す、ヘグムです。'},
+    {id:'haegeum',ko:'해금',en:'Haegeum',ja:'ヘグム',koNote:'두 줄 사이로 활을 켜서 소리를 내는 해금이에요.',enNote:'A bow moves between two strings to make this sound. Meet the haegeum.',jaNote:'2本の弦のあいだで弓を動かして音を出す、ヘグムです。'},
     {id:'daegeum',ko:'대금',en:'Daegeum',ja:'テグム',koNote:'대나무 관에 숨을 불어 넣어 연주하는 대금이에요.',enNote:'Breath through a bamboo flute. You’re hearing the daegeum.',jaNote:'竹の管に息を吹き込んで演奏する、テグムです。'},
     {id:'janggu',ko:'장구',en:'Janggu',ja:'チャング',koNote:'양쪽 가죽을 두드리며 장단을 만드는 장구예요.',enNote:'Two drumheads, struck to make a rhythm. That’s the janggu.',jaNote:'両側の革を打ってリズムを刻む、チャングです。'}
   ];

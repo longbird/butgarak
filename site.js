@@ -20,7 +20,7 @@ function toast(ko,en,ja){clearTimeout(toastTimer);$('#audio-toast').textContent=
 const instrumentFacts={
   danso:{ko:['단소 · 부는 소리','대나무 관에 숨을 불어 소리를 내요. 아리랑을 배운 단소로 새 가락도 그려보세요.'],en:['Danso · bamboo flute','Blow across the mouthpiece to make a sound. Try a new tune with the flute from your lesson.'],ja:['タンソ · 吹く音','竹の管に息を吹き込んで音を出します。アリランを練習したタンソで、新しい旋律も描いてみましょう。']},
   gayageum:{ko:['가야금 · 뜯는 소리','손가락으로 줄을 뜯는 악기예요. 여기서는 선을 그어 연주해보세요.'],en:['Gayageum · plucked strings','Usually played by plucking the strings. Here, try drawing a line.'],ja:['カヤグム · 弾く音','指で弦をはじいて弾く楽器です。ここでは線を描いて演奏してみましょう。']},
-  haegeum:{ko:['해금 · 켜는 소리','두 줄 사이로 활을 켜서 소리를 내요. 선을 길게 이어 그려볼까요?'],en:['Haegeum · bowed strings','A bow moves between two strings. Try drawing a long line.'],ja:['ヘグム · 擦る音','2本の弦のあいだで弓を擦って音を出します。線を長くつなげて描いてみましょう。']},
+  haegeum:{ko:['해금 · 켜는 소리','두 줄 사이로 활을 켜서 소리를 내요. 선을 길게 이어 그려볼까요?'],en:['Haegeum · bowed strings','A bow moves between two strings. Try drawing a long line.'],ja:['ヘグム · 擦る音','2本の弦のあいだで弓を動かして音を出します。線を長くつなげて描いてみましょう。']},
   daegeum:{ko:['대금 · 부는 소리','대나무 관에 숨을 불어 넣어 연주해요. 선을 높였다 낮췄다 해보세요.'],en:['Daegeum · bamboo flute','Played by blowing across a bamboo flute. Try a line that rises and falls.'],ja:['テグム · 吹く音','竹の管に息を吹き込んで演奏します。線を上げたり下げたりしてみましょう。']},
   janggu:{ko:['장구 · 두드리는 소리','양쪽 가죽을 두드려 장단을 만들어요. 톡톡, 점을 찍어 연주해보세요.'],en:['Janggu · drum beats','Two drumheads make the rhythm. Try tapping dots on the canvas.'],ja:['チャング · 打つ音','両側の革を打ってリズムを刻みます。トントンと点を打って演奏してみましょう。']}
 };
