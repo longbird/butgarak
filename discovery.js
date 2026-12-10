@@ -11,7 +11,7 @@
   const copy={
     // [data-discovery-copy] headings are static in each page's markup (en/ja pages: tools/site_i18n/*.json).
     ko:{initialTitle:'어느 쪽이 끌리나요?',initialBody:'세 소리 중 하나를 눌러보세요.<br>듣고 나면 악기 이름이 나타나요.',listen:'들어보기',again:'다시 듣기',stop:'소리 멈추기',loading:'소리 준비 중',errorTitle:'소리를 불러오지 못했어요.',errorBody:'듣고 싶은 소리를 다시 눌러주세요.',optionGroup:'세 가지 소리 들어보기',first:'첫 번째 소리',second:'두 번째 소리',third:'세 번째 소리',mystery:'어떤 소리일까'},
-    en:{initialTitle:'Which sound draws you in?',initialBody:'Tap one of these three sounds.<br>The instrument will reveal itself when you listen.',listen:'Listen',again:'Listen again',stop:'Stop sound',loading:'Loading sound',errorTitle:'The sound didn’t load.',errorBody:'Tap the sound you want to try again.',optionGroup:'Explore three sounds',first:'First sound',second:'Second sound',third:'Third sound',mystery:'A sound to discover'},
+    en:{initialTitle:'Which sound draws you in?',initialBody:'Tap one of these three sounds.<br>The instrument’s name appears after you listen.',listen:'Listen',again:'Listen again',stop:'Stop sound',loading:'Loading sound',errorTitle:'The sound didn’t load.',errorBody:'Tap the sound you want to try again.',optionGroup:'Explore three sounds',first:'First sound',second:'Second sound',third:'Third sound',mystery:'A sound to discover'},
     ja:{initialTitle:'どの音にひかれますか？',initialBody:'3つの音のどれかを押してみてください。<br>聴くと楽器の名前があらわれます。',listen:'聴いてみる',again:'もう一度聴く',stop:'音を止める',loading:'音を準備中',errorTitle:'音を読み込めませんでした。',errorBody:'聴きたい音をもう一度押してください。',optionGroup:'3つの音を聴いてみる',first:'1つ目の音',second:'2つ目の音',third:'3つ目の音',mystery:'どんな音かな'}
   };
   const LANGS=['ko','en','ja'];
